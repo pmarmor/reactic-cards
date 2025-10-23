@@ -62,7 +62,8 @@ export default App;
 | `flip` | `boolean` | `false` | Enables click/drag flip animation. |
 | `sink` | `boolean` | `false` | Adds a sinking animation for additional depth. |
 | `reverseOrder` | `boolean` | `false` | Renders the back face before the front. |
-| `perspectiveLevel` | `number` | `3` | Controls the intensity of the 3D perspective From 1 to 10|
+| `perspectiveLevel` | `number` | `3` | Controls the intensity of the 3D perspective (1–10). |
+
 
 ---
 
@@ -83,9 +84,8 @@ export default App;
 <Card
   width="300px"
   height="400px"
-  sink={true}
   perspectiveLevel={5}
-  reverseOrder={1}
+  reverseOrder={true}
   sink={true}
   flip={false}
 >
