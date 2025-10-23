@@ -1,6 +1,6 @@
 {
   "name": "reactic-cards",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A simple React component for 3D flippable cards",
   "author": "Pablo Martin - Kanse",
   "license": "MIT",
@@ -12,6 +12,14 @@
       "require": "./dist/index.cjs"
     },
     "./index.css": "./dist/index.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pmarmor/reactic-cards.git"
+  },
+  "homepage": "https://github.com/pmarmor/reactic-cards#readme",
+  "bugs": {
+    "url": "https://github.com/pmarmor/reactic-cards/issues"
   },
   "files": [
     "dist",

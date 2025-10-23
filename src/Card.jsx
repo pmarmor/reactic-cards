@@ -1,14 +1,16 @@
 import { useRef, useState, memo } from "react";
-import css from './fliply_styles.css?inline';
+import css from './reactic-cards-styles.css?inline';
 
 if (typeof document !== 'undefined') {
-  const style = document.createElement('style');
-  style.textContent = css;
-  document.head.appendChild(style);
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
 }
 
 
-const Card = memo(({ children, styles, className, width, height,flip=true }) => {
+const Card = memo(({ children, styles, className, width, height,
+    flip = false, sink = false, reverseOrder = false, perspectiveLevel = 3 }) => {
+    perspectiveLevel < 1 || perspectiveLevel > 10 ? perspectiveLevel = 3:null
     let animationPerforming = false
     const swipes = useRef([0, 1]) //Start of swipe, end of swipe
     let bodyRect = document.querySelector('body').getBoundingClientRect()
@@ -16,12 +18,12 @@ const Card = memo(({ children, styles, className, width, height,flip=true }) => 
     const card = useRef(null);
     const [timeoutId, setTimeoutId] = useState(null);
     const [yPerspective, setYperspective] = useState('0deg')
-    const [currentFace, setCurrentFace] = useState(0)
+    const [currentFace, setCurrentFace] = useState(reverseOrder === true ? 1 : 0)
     let conf = {
         maxDeg: 5
     }
     return (
-        <div ref={card} className={`kanse-card ${className || ''}`} style={
+        <div ref={card} className={`reactic-cards-card ${className || ''}`} style={
             {
                 '--xPerspective': xPerspective, '--yPerspective': yPerspective,
                 width: width || '', height: height || ''
@@ -32,9 +34,9 @@ const Card = memo(({ children, styles, className, width, height,flip=true }) => 
             }}
 
             onMouseUp={(e) => {
-                if(!flip) return
-                const cardRect=card.current.getBoundingClientRect()
-                const minDifference=cardRect.width?cardRect.width *0.1:150
+                if (!flip) return
+                const cardRect = card.current.getBoundingClientRect()
+                const minDifference = cardRect.width ? cardRect.width * 0.1 : 150
                 swipes.current[1] = e.clientX
                 swipes.current.sort((a, b) => b - a);
                 let difference = swipes.current[0] - swipes.current[1]
@@ -56,8 +58,8 @@ const Card = memo(({ children, styles, className, width, height,flip=true }) => 
                     }, 1000));
                 }, 2);
             }}>
-            <div className={`content ${currentFace == 0 ? "frontFace" : "backFace"}`} 
-            style={styles}
+            <div className={`content-reactic ${currentFace == 0 ? "frontFace-reactic" : "backFace-reactic"}`}
+                style={styles}
             >
                 {currentFace == 0 ?
                     children && children[0] ? children[0] : ''
@@ -79,13 +81,13 @@ const Card = memo(({ children, styles, className, width, height,flip=true }) => 
         if (!animationPerforming) {
             animationPerforming = true
             let currentTarget = cardElem
-            currentTarget.style.animation = `kanse-flipLeftSide ${seconds}s forwards linear`;
+            currentTarget.style.animation = `reactic-cards-flipLeftSide ${seconds}s forwards linear`;
             setTimeout(() => {
                 setXperspective(0)
                 setYperspective(0)
                 currentFace == 0 ? setCurrentFace(1) : setCurrentFace(0)
                 setTimeout(() => {
-                    currentTarget.style.animation = `kanse-flipRightSide ${seconds}s forwards linear`;
+                    currentTarget.style.animation = `reactic-cards-flipRightSide ${seconds}s forwards linear`;
                 }, extraTime)
                 setTimeout(() => {
                     animationPerforming = false
@@ -102,17 +104,19 @@ const Card = memo(({ children, styles, className, width, height,flip=true }) => 
             let heightHalf = rect.height / 2
             let mouseX = e.clientX - rect.left;
             let mouseY = e.clientY - rect.top;
-            let grados = 0;
+            let degrees = 0;
             /**
              * X axis
              */
-            grados = conf.maxDeg * (1 - (mouseX / widhtHalf));
-            setXperspective(grados + 'deg')
+            degrees = conf.maxDeg * (1 - (mouseX / widhtHalf));
+            degrees = !sink === true ? degrees : -degrees
+            setXperspective(degrees * perspectiveLevel + 'deg')
             /**
              * Y axis
              */
-            grados = -conf.maxDeg * (1 - (mouseY / heightHalf));
-            setYperspective(grados + 'deg')
+            degrees = -conf.maxDeg * (1 - (mouseY / heightHalf));
+            degrees = !sink === true ? degrees : -degrees
+            setYperspective(degrees * perspectiveLevel + 'deg')
             setTimeout(() => {
 
                 currentTarget.children[0].classList.remove('animation')

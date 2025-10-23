@@ -1,12 +1,12 @@
-.kanse-card .backHome {
+.reactic-cards-card .backHome {
     display: none;
 }
 
-.kanse-card * {
+.reactic-cards-card * {
     user-select: none;
 }
 
-.kanse-card {
+.reactic-cards-card {
     z-index: 1;
     perspective: 1000px;
     width: 960px;
@@ -14,16 +14,16 @@
     position: relative;
 }
 
-.kanse-card .frontFace {
+.reactic-cards-card .frontFace-reactic {
     background-color: #ffe135;
 }
 
-.kanse-card .backFace {
+.reactic-cards-card .backFace-reactic {
     background: linear-gradient(119deg, rgba(255, 236, 70, 1) 0%, rgba(207, 189, 33, 1) 100%);
 }
 
-.kanse-card .content {
-    border-radius: 20px;
+.reactic-cards-card .content-reactic {
+    /*border-radius: 20px;*/
     overflow: hidden;
     width: 100%;
     position: relative;
@@ -32,8 +32,8 @@
     color: black;
 }
 
-.kanse-card .animation {
-    animation: kanse-defaultCardPosition 1s ease-out forwards;
+.reactic-cards-card .animation {
+    animation: reactic-cards-defaultCardPosition 1s ease-out forwards;
 }
 
 /* 
@@ -41,7 +41,7 @@
 */
 
 @media only screen and (max-width: 1000px) {
-    .kanse-card {
+    .reactic-cards-card {
         width: 90%;
         height: 410px;
     }
@@ -51,7 +51,7 @@
    ANIMATIONS
  */
 
-@keyframes kanse-defaultCardPosition {
+@keyframes reactic-cards-defaultCardPosition {
     0% {
         transform: rotateY(var(--xPerspective)) rotateX(var(--yPerspective));
     }
@@ -61,7 +61,7 @@
     }
 }
 
-@keyframes kanse-colorRotation {
+@keyframes reactic-cards-colorRotation {
     0% {
         filter: hue-rotate(0deg);
     }
@@ -71,7 +71,7 @@
     }
 }
 
-@keyframes kanse-flipLeftSide {
+@keyframes reactic-cards-flipLeftSide {
     0% {
         transform: rotateY(0deg);
     }
@@ -81,7 +81,7 @@
     }
 }
 
-@keyframes kanse-flipRightSide {
+@keyframes reactic-cards-flipRightSide {
     0% {
         transform: rotateY(-90deg);
     }

@@ -4,3 +4,6 @@ dist/
 reactic-cards-*.tgz
 *.log
 .vscode/
+src/assets
+src/mainstyles.css
+src/main.jsx

@@ -4,3 +4,6 @@ vite.config.js
 index.html
 package-lock.json
 reactic-cards-*.tgz
+src/assets
+src/main.jsx
+src/mainstyles.css
