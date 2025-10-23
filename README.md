@@ -13,7 +13,7 @@ npm install reactic-cards
 ## 🧩 Usage
 
 ```jsx
-import { Card } from "reactic-cards";
+import  Card  from "reactic-cards";
 
 function App() {
   return (
