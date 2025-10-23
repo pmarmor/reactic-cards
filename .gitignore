@@ -1,0 +1,6 @@
+
+node_modules/
+dist/
+reactic-cards-*.tgz
+*.log
+.vscode/
