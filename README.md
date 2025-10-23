@@ -20,8 +20,7 @@ npm install reactic-cards
 ## 🧩 Usage
 
 ```jsx
-import { Card } from "reactic-cards";
-import "reactic-cards/dist/index.css";
+import Card  from "reactic-cards";
 
 function App() {
   return (
